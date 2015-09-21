@@ -1,9 +1,9 @@
 ## Overall
-* Best performance set
+* Best performance score: 97.23
   * decay_rate: 0.4
   * learning_rate: 0.1
   * batch_ratio: 0.15
-  * bias: 
+  * bias: 0
   * algorithm: AdaDelta 
   * features: default
 
