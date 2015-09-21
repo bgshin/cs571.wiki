@@ -2,4 +2,4 @@ CS571: Natural Language Processing
 =====
 
 * [Part-of-Speech Tagging Result (quiz1)](quiz1)
-* [Part-of-Speech Tagging on WSJ (quiz1)](quiz2)
+* [Part-of-Speech Tagging on WSJ (quiz2)](quiz2)
