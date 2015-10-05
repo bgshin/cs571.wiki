@@ -74,3 +74,61 @@ void adjustLearningRate()
 		}
 	}
 ```
+
+## Quiz4
+
+### NegativeSampling.learnBagOfWords()
+* update weights for a positive label and then do it for some(5) negative samples
+```java
+	public void learnBagOfWords(Random rand, int word, float[] syn1, float[] neu1, float[] neu1e, double alpha)
+	{
+		learnBagOfWords(1, word, syn1, neu1, neu1e, alpha);
+		
+		for (int sample : getNegativeSamples(rand, word))
+			learnBagOfWords(0, sample, syn1, neu1, neu1e, alpha);
+	}
+```
+
+### optimizer.learnBagOfWords()
+* I think there is bug in this code
+* According to the code, neu1 is W, but it should be V
+    * because we already calcualte hidden node values, h_k through W
+    * we need to compute output score using HV, so that we can have activation, f(HV)
+    * error vector neu1e = (y-f(HV))H
+        *  and it should be used for updating V
+    * error vector neu1e = (y-f(HV))W
+        *  and it should be used for updating W
+
+```java
+    protected void learnBagOfWords(int label, int word, float[] syn1, float[] neu1, float[] neu1e, double alpha)
+	{
+		int l = word * vector_size, k;
+		double score = 0, gradient;
+		
+		// hidden -> output
+		for (k=0; k<vector_size; k++) score += neu1[k] * syn1[k+l];
+		gradient = (label - sigmoid.get(score)) * alpha;
+		
+		if (gradient != 0)
+		{
+			// output -> hidden
+			for (k=0; k<vector_size; k++) neu1e[k] += syn1[k+l] * gradient;
+			// hidden -> output
+			for (k=0; k<vector_size; k++) syn1[k+l] += neu1[k] * gradient;
+		}
+	}
+```
+
+
+### NegativeSampling.learnSkipGram()
+* do the similar thing to learnBagOfWords except it gets l1 as parameter
+* 
+```java
+	public void learnSkipGram(Random rand, int word, float[] syn0, float[] syn1, float[] neu1e, double alpha, int l1)
+	{
+		learnSkipGram(1, word, syn0, syn1, neu1e, alpha, l1);
+		
+		for (int sample : getNegativeSamples(rand, word))
+			learnSkipGram(0, sample, syn0, syn1, neu1e, alpha, l1);
+	}
+```
