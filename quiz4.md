@@ -16,8 +16,8 @@ void adjustLearningRate()
 ### TrainTask.bagOfWords()
 * words: input
 * word: output
-* learnSkipGram calculates gradients and sets W,  and set them to neu1e
-* updates W
+* learnBagOfWords calculates gradients, and set them to neu1e
+* updates W using neu1e
 
 ```java
 	void bagOfWords(int[] words, int index, int window, Random rand, float[] neu1e, float[] neu1)
