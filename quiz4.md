@@ -76,6 +76,7 @@ void adjustLearningRate()
 ```
 
 ### NegativeSampling.learnBagOfWords()
+* parameters passed to it: (rand, word, W(syn1), neu1, neu1e, alpha_global)
 * update weights for a positive label and then do it for some(5) negative samples
 ```java
 	public void learnBagOfWords(Random rand, int word, float[] syn1, float[] neu1, float[] neu1e, double alpha)
@@ -88,10 +89,11 @@ void adjustLearningRate()
 ```
 
 ### optimizer.learnBagOfWords()
-* I think there is bug in this code
-* According to the code, neu1 is W, but it should be V
-    * because we already calcualte hidden node values, h_k through W
-    * we need to compute output score using HV, so that we can have activation, f(HV)
+* parameters passed to it: (1 or 0, word, W(syn1), neu1, neu1e, alpha_global)
+* I think there is a bug in this code
+* According to the code, the parameter passed to it for neu1 is W, but it should be V
+    * because we already calculate hidden node values, h_k, through W
+    * we need to compute the output score using HV (not HW), so that we can have activation, f(HV)
     * error vector neu1e = (y-f(HV))H
         *  and it should be used for updating V
     * error vector neu1e = (y-f(HV))W
