@@ -3,3 +3,4 @@ CS571: Natural Language Processing
 
 * [Part-of-Speech Tagging Result (quiz1)](quiz1)
 * [Part-of-Speech Tagging on WSJ (quiz2)](quiz2)
+* [Word2Vec Explained (quiz4)](quiz4)
