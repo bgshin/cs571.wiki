@@ -75,8 +75,6 @@ void adjustLearningRate()
 	}
 ```
 
-## Quiz4
-
 ### NegativeSampling.learnBagOfWords()
 * update weights for a positive label and then do it for some(5) negative samples
 ```java
