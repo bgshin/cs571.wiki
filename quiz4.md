@@ -14,7 +14,8 @@ void adjustLearningRate()
 
 ## bagOfWords
 ### TrainTask.bagOfWords()
-* 
+* words: input
+* word: output
 * learnSkipGram calculates gradients and sets W,  and set them to neu1e
 * updates W
 
@@ -94,6 +95,8 @@ void adjustLearningRate()
 
 ## skipGram
 ### TrainTask.skipGram()
+* word: input
+* words: output
 * l1 = words[j] * vector_size
     * l1 is the index of the hidden layer, for a given word(words[j]) 
 * calculate gradients using averaged scores and set them to neu1e
