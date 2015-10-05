@@ -1,4 +1,5 @@
-## Quiz4
+# Quiz4
+
 
 ### TrainTask.adjustLearningRate()
 * as iteration goes alpha gets smaller since word_count_global is increased
@@ -11,15 +12,10 @@ void adjustLearningRate()
 	}
 ```
 
+## bagOfWords
 ### TrainTask.bagOfWords()
-* l = words[j] * vector_size
-    * l is the index of the hidden layer, for a given word(words[j]) 
-* neu1[k] = sum w_j * x_j
-    * because W[k+l] represents weight b/w node k and words[j] 
-    * increase wc for taking averaging 
-* neu1[k] = 1/|B| sum w_j * x_j
-    * averaged scores
-* calculate gradients using averaged scores and set them to neu1e
+* 
+* learnSkipGram calculates gradients and sets W,  and set them to neu1e
 * updates W
 
 ```java
@@ -51,29 +47,6 @@ void adjustLearningRate()
 ```
 
 
-### TrainTask.skipGram()
-* l1 = words[j] * vector_size
-    * l1 is the index of the hidden layer, for a given word(words[j]) 
-* calculate gradients using averaged scores and set them to neu1e
-* updates W
-
-```java
-	void skipGram(int[] words, int index, int window, Random rand, float[] neu1e)
-	{
-		int i, j, k, l1, word = words[index];
-		
-		for (i=-window,j=index+i; i<=window; i++,j++)
-		{
-			if (i == 0 || words.length <= j || j < 0) continue;
-			l1 = words[j] * vector_size;
-			Arrays.fill(neu1e, 0);
-			optimizer.learnSkipGram(rand, word, W, V, neu1e, alpha_global, l1);
-			
-			// input -> hidden
-			for (k=0; k<vector_size; k++) W[l1+k] += neu1e[k];
-		}
-	}
-```
 
 ### NegativeSampling.learnBagOfWords()
 * parameters passed to it: (rand, word, W(syn1), neu1, neu1e, alpha_global)
@@ -119,16 +92,64 @@ void adjustLearningRate()
 	}
 ```
 
+## skipGram
+### TrainTask.skipGram()
+* l1 = words[j] * vector_size
+    * l1 is the index of the hidden layer, for a given word(words[j]) 
+* calculate gradients using averaged scores and set them to neu1e
+* updates W
 
-### NegativeSampling.learnSkipGram()
-* do the similar thing to learnBagOfWords except it gets l1 as parameter
-* 
 ```java
-	public void learnSkipGram(Random rand, int word, float[] syn0, float[] syn1, float[] neu1e, double alpha, int l1)
+	void skipGram(int[] words, int index, int window, Random rand, float[] neu1e)
+	{
+		int i, j, k, l1, word = words[index];
+		
+		for (i=-window,j=index+i; i<=window; i++,j++)
+		{
+			if (i == 0 || words.length <= j || j < 0) continue;
+			l1 = words[j] * vector_size;
+			Arrays.fill(neu1e, 0);
+			optimizer.learnSkipGram(rand, word, W, V, neu1e, alpha_global, l1);
+			
+			// input -> hidden
+			for (k=0; k<vector_size; k++) W[l1+k] += neu1e[k];
+		}
+	}
+```
+### NegativeSampling.learnBagOfWords()
+* parameters: rand, word, W(syn0), V(syn1), neu1e, alpha_global, l1
+* the same with learnBagOfWords except parameters
+
+```java
+public void learnSkipGram(Random rand, int word, float[] syn0, float[] syn1, float[] neu1e, double alpha, int l1)
 	{
 		learnSkipGram(1, word, syn0, syn1, neu1e, alpha, l1);
 		
 		for (int sample : getNegativeSamples(rand, word))
 			learnSkipGram(0, sample, syn0, syn1, neu1e, alpha, l1);
+	}
+```
+### NegativeSampling.learnSkipGram()
+* parameters: 0 or 1, word, W(syn0), V(syn1), neu1e, alpha_global, l1
+* l1: output index of V for each context word
+* l2: input index of W for a specific word
+  * I think l1 and l2 should be changed, because l1 is used for input weight W, and l2 is used for V 
+```java
+	protected void learnSkipGram(int label, int word, float[] syn0, float[] syn1, float[] neu1e, double alpha, int l1)
+	{
+		int l2 = word * vector_size, k;
+		double score = 0, gradient;
+		
+		// input -> output
+		for (k=0; k<vector_size; k++) score += syn0[k+l1] * syn1[k+l2];
+		gradient = (label - sigmoid.get(score)) * alpha;
+		
+		if (gradient != 0)
+		{
+			// output -> hidden
+			for (k=0; k<vector_size; k++) neu1e[k] += syn1[k+l2] * gradient;
+			// input -> output
+			for (k=0; k<vector_size; k++) syn1[k+l2] += syn0[k+l1] * gradient;
+		}
 	}
 ```
