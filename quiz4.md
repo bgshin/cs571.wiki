@@ -16,9 +16,10 @@ void adjustLearningRate()
 ### TrainTask.bagOfWords()
 * words: input
 * word: output
+* neu1[k] = sum w_j * x_j
+* and then, neu1[k] = 1/|B| sum w_j * x_j
 * learnBagOfWords calculates gradients, and set them to neu1e
 * updates W using neu1e
-
 ```java
 	void bagOfWords(int[] words, int index, int window, Random rand, float[] neu1e, float[] neu1)
 	{
@@ -65,12 +66,12 @@ void adjustLearningRate()
 ### optimizer.learnBagOfWords()
 * parameters passed to it: (1 or 0, word, W(syn1), neu1, neu1e, alpha_global)
 * I think there is a bug in this code
-* According to the code, the parameter passed to it for neu1 is W, but it should be V
+* According to the code, the parameter passed to it for syn1 is W, but it should be V
     * because we already calculate hidden node values, h_k, through W
     * we need to compute the output score using HV (not HW), so that we can have activation, f(HV)
     * error vector neu1e = (y-f(HV))H
         *  and it should be used for updating V
-    * error vector neu1e = (y-f(HV))W
+    * error vector syn1 = \sum_{i for x_i \in context}(y-f(HV))x_i
         *  and it should be used for updating W
 
 ```java
