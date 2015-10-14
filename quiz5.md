@@ -1,4 +1,5 @@
 * Write a method that takes two arrays of NERNode and returns the F1-score of the named entities with exact match. 
+  * Since named entities can have various number of chunks in one sentence, I considered the exact matched case as correct prediction.
   * the methods is designed as follows
 
 ```java
