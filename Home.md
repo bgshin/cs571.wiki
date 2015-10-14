@@ -5,3 +5,4 @@ CS571: Natural Language Processing
 * [Part-of-Speech Tagging on WSJ (quiz2)](quiz2)
 * [Word2Vec Explained (quiz4)](quiz4)
 * [DEP Parser Design](hw1)
+* [Named Entity Recognition(quiz5)](quiz5)
