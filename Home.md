@@ -6,3 +6,4 @@ CS571: Natural Language Processing
 * [Word2Vec Explained (quiz4)](quiz4)
 * [DEP Parser Design](hw1)
 * [Named Entity Recognition(quiz5)](quiz5)
+* [Semantic Role Labeling(quiz6)](quiz6)
