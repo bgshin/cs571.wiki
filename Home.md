@@ -7,4 +7,4 @@ CS571: Natural Language Processing
 * [DEP Parser Design](hw1)
 * [Named Entity Recognition(quiz5)](quiz5)
 * [Semantic Role Labeling(quiz6)](quiz6)
-* [NER(hw2)](hw2)
+* [NER (hw2)](hw2)
