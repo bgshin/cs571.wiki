@@ -1,0 +1,6 @@
+* consisting of implications of male (e.g., boy)
+  * from [Stanford NLP](http://grepcode.com/file/repo1.maven.org/maven2/edu.washington.cs.knowitall.stanford-corenlp/stanford-dcoref-models/1.3.2/edu/stanford/nlp/models/dcoref/male.unigrams.txt): [Link]()
+* consisting of implications of female (e.g., girl)
+  * from [Stanford NLP](http://grepcode.com/file/repo1.maven.org/maven2/edu.washington.cs.knowitall.stanford-corenlp/stanford-dcoref-models/1.3.2/edu/stanford/nlp/models/dcoref/female.unigrams.txt): [Link]()
+* consisting of implications of person (e.g., cousin, tailor)
+  * from [the list of all occupations](http://arcana.wikidot.com/list-of-all-occupations): [Link]()
